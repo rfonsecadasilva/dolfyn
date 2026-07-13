@@ -4,7 +4,11 @@ import numpy as np
 import warnings
 from ..velocity import VelBinner
 from ..tools.misc import group, slice1d_along_axis
-warnings.filterwarnings('ignore', category=np.RankWarning)
+try:  
+	from numpy.exceptions import RankWarning  
+except ImportError:  
+	from numpy import RankWarning
+
 
 sin = np.sin
 cos = np.cos

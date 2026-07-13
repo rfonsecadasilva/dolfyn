@@ -1,7 +1,7 @@
 import numpy as np
 import scipy.io as sio
 import xarray as xr
-import pkg_resources
+from importlib.resources import as_file, files
 from .nortek import read_nortek
 from .nortek2 import read_signature
 from .rdi import read_rdi
@@ -127,10 +127,10 @@ def read_example(name, **kwargs):
       An xarray dataset from the binary instrument data.
     """
 
-    filename = pkg_resources.resource_filename(
-        'dolfyn',
-        'example_data/' + name)
-    return read(filename, **kwargs)
+    resource = files("dolfyn").joinpath("example_data", name)
+
+    with as_file(resource) as filename:
+        return read(str(filename), **kwargs)
 
 
 def save(ds, filename,
